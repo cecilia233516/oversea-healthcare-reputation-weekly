@@ -26,6 +26,7 @@ def migrate(old: dict, config: dict, now: datetime) -> dict:
             "lastCollectedAt": old.get("fetched_at") if rating is not None or count is not None else None,
             "source": "Google Maps · 历史基线（SerpApi）" if rating is not None or count is not None else "尚未采集",
             "reviewsReturned": 0, "status": "baseline" if rating is not None or count is not None else "error",
+            "newReviewCount": 0, "keywords": {},
             "error": "" if rating is not None or count is not None else "原项目未匹配成功，等待开源采集",
         })
     reviews = []
