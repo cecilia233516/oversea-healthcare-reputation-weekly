@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0a0a">
+  <meta name="description" content="26 个海外医疗实体的每周患者评分、评分变化与新增评论关键词。开源页面采集，零 API 费用，失败时保留真实旧值。">
+  <title>海外医疗患者口碑周报</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2300d9a3'/%3E%3Cpath d='M15 18h8v20h18v8H15zm22 0h12v28h-8V26h-4z' fill='%230a0a0a'/%3E%3C/svg%3E">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#ratings">跳到评分表</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#top" aria-label="海外医疗患者口碑周报首页">
+        <span class="brand-mark" aria-hidden="true">O/H</span>
+        <span class="brand-name">海外医疗口碑<small>Reputation monitor</small></span>
+      </a>
+      <nav class="main-nav" aria-label="页面导航">
+        <a href="#ratings">机构评分与关键词</a>
+        <a href="#health">采集状态</a>
+      </nav>
+      <div class="schedule"><span class="status-dot" aria-hidden="true"></span><span>WEEKLY UPDATE<small>每周一 · 09:00 CST</small></span></div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero shell" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span>PATIENT REPUTATION / 026</span><span>NO PAID API</span></p>
+        <h1 id="page-title">患者口碑，<br><span>每周有据可查。</span></h1>
+        <p class="hero-intro">追踪海外医疗机构的公开评分、周变化与新增评论主题。只呈现真实结果；偶尔失败，就保留旧值并明确标记。</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#ratings">查看院区评分 <span aria-hidden="true">↓</span></a>
+          <button class="button button-secondary" id="exportHero" type="button">导出当前数据 <span aria-hidden="true">↗</span></button>
+        </div>
+      </div>
+      <aside class="status-console" aria-label="本轮采集概况">
+        <div class="console-header"><span>CURRENT RUN / 本轮概况</span><span class="status-badge" id="runStatus">读取中</span></div>
+        <div class="console-score"><strong id="ratedBig">—</strong><span id="ratedTotal">/ —</span><p>个院区有真实评分</p></div>
+        <dl class="console-details">
+          <div><dt>数据日期</dt><dd id="dataDate">—</dd></div>
+          <div><dt>本轮成功 / 尝试</dt><dd id="runSuccess">—</dd></div>
+          <div><dt>采集模式</dt><dd id="runMode">—</dd></div>
+        </dl>
+        <p class="console-source" id="dataSource">—</p>
+      </aside>
+    </section>
+
+    <section class="metric-strip shell" aria-label="关键指标">
+      <div class="metric"><span>监测实体</span><strong id="metricEntities">—</strong><small>个集团 / 医院</small></div>
+      <div class="metric"><span>监测院区</span><strong id="metricLocations">—</strong><small>个具体地点</small></div>
+      <div class="metric"><span>本周新增评论</span><strong id="metricNew">—</strong><small id="metricNewNote">仅统计首次看到的评论</small></div>
+      <div class="metric"><span>评分上升 / 下降</span><strong><span id="metricUp">—</span><i>/</i><span id="metricDown">—</span></strong><small>仅比较不同日期快照</small></div>
+    </section>
+
+    <div class="shell"><div class="notice" id="baselineNotice" role="status"><span class="notice-label">数据说明</span><p id="noticeText">正在读取采集状态。</p></div></div>
+
+    <section class="data-section shell" id="ratings" aria-labelledby="ratings-title">
+      <div class="section-heading">
+        <div><p class="section-index">01 / RATINGS</p><h2 id="ratings-title">机构评分与周变化</h2></div>
+        <p>院区评分与新增评论关键词均归属各自公开地点页；集团汇总按有评分院区的评论数加权，并非集团官方评分。</p>
+      </div>
+
+      <div class="toolbar" aria-label="评分数据筛选工具">
+        <div class="view-switch" role="group" aria-label="数据视图">
+          <button type="button" class="active" data-view="locations" aria-pressed="true">院区视图</button>
+          <button type="button" data-view="entities" aria-pressed="false">集团视图</button>
+        </div>
+        <label class="search-field"><span class="sr-only">搜索机构</span><input id="searchInput" type="search" placeholder="搜索医院、集团或院区" autocomplete="off"></label>
+        <label><span class="sr-only">国家或地区</span><select id="countryFilter"><option value="all">全部国家 / 地区</option></select></label>
+        <label><span class="sr-only">数据状态</span><select id="statusFilter"><option value="all">全部状态</option><option value="ok">本周成功</option><option value="baseline">历史基线</option><option value="stale">旧值保留</option><option value="error">待采集 / 失败</option><option value="not_applicable">集团不适用</option></select></label>
+        <label><span class="sr-only">排序方式</span><select id="sortOrder"><option value="rating-desc">评分从高到低</option><option value="rating-asc">评分从低到高</option><option value="delta-desc">评分上升优先</option><option value="count-desc">评论数从多到少</option><option value="name">机构名称</option></select></label>
+        <button class="button button-quiet" type="button" id="resetFilters">重置</button>
+        <button class="button button-primary export-button" type="button" id="exportCsv">导出 CSV <span aria-hidden="true">↓</span></button>
+      </div>
+      <div class="results-meta"><p id="resultCount" aria-live="polite">—</p><p id="filterNote">评分变化“—”表示暂无可比快照；关键词只统计该院本周首次看到的评论，一条评论可命中多个主题。</p></div>
+
+      <div class="table-wrap">
+        <table>
+          <caption class="sr-only">海外医疗机构评分、评分变化、评论总数与采集状态</caption>
+          <colgroup><col class="col-entity"><col class="col-status"><col class="col-rating"><col class="col-delta"><col class="col-count"><col class="col-delta"><col class="col-keywords"><col class="col-action"></colgroup>
+          <thead><tr><th scope="col">机构 / 地点</th><th scope="col">状态</th><th scope="col">当前评分</th><th scope="col">周评分变化</th><th scope="col">评论总数</th><th scope="col">评论数变化</th><th scope="col">本周新增评论关键词</th><th scope="col">来源 / 操作</th></tr></thead>
+          <tbody id="ratingRows"></tbody>
+        </table>
+        <div class="empty-state" id="emptyState" hidden><strong>没有符合筛选条件的机构</strong><p>请调整国家、状态或搜索关键词。</p><button type="button" class="button button-secondary" id="emptyReset">清除筛选</button></div>
+      </div>
+    </section>
+
+    <section class="data-section shell" id="health" aria-labelledby="health-title">
+      <div class="section-heading">
+        <div><p class="section-index">02 / COLLECTION HEALTH</p><h2 id="health-title">采集健康度</h2></div>
+        <p>失败是公开状态，不会被改写成 0 分或 0 条评论。旧值保留时，评分旁会显示“旧值”。</p>
+      </div>
+      <div class="health-grid">
+        <dl class="health-list">
+          <div><dt>最近一次尝试</dt><dd id="lastAttempt">—</dd></div>
+          <div><dt>最近一次开源采集成功</dt><dd id="lastSuccess">—</dd></div>
+          <div><dt>本轮成功率</dt><dd id="successRate">—</dd></div>
+          <div><dt>采集器</dt><dd>gosom/google-maps-scraper <span id="providerVersion">—</span></dd></div>
+        </dl>
+        <div class="health-details">
+          <details open><summary>本轮诊断与说明 <span id="diagnosticCount">—</span></summary><ul id="diagnosticList"></ul></details>
+          <details><summary>未成功院区的保留策略 <span>查看</span></summary><p>单院失败时沿用该院区上一份真实评分和评论总数，并标记为“旧值”；从未成功的院区显示“—”。同日补跑不会把当天较早快照当成上周，也不会重复计算新增评论。</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="method-section shell" aria-labelledby="method-title">
+      <p class="section-index">HOW IT WORKS</p><h2 id="method-title">开源采集，有限承诺。</h2>
+      <ol class="method-list">
+        <li><span>01</span><div><h3>每周一次</h3><p>GitHub Actions 每周一 01:00 UTC（北京时间 09:00）运行；也可手动触发仅评分试跑。</p></div></li>
+        <li><span>02</span><div><h3>零 API 费用</h3><p>使用固定版本的开源采集器读取公开页面，不需要 SerpApi、Outscraper 或 Google Cloud 密钥。</p></div></li>
+        <li><span>03</span><div><h3>真实优先</h3><p>名称、地址和已缓存地点 ID 用于复核；候选无法确认时不猜测。历史基线与新采集结果分行标注。</p></div></li>
+        <li><span>04</span><div><h3>最小化存储</h3><p>评论仅保留去重标识、发布时间、星级和主题标签，用于周新增统计；保存期默认 180 天。</p></div></li>
+      </ol>
+      <p class="legal-note">公开页面结构、访问限制或平台条款可能变化，因此不承诺每周所有院区都更新成功。本项目不绕过验证码、登录、反爬或访问限制；评分与评论版权归原作者所有，Google Maps 地点链接用于来源核验。本看板不构成医疗建议。</p>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="shell footer-inner"><div><strong>OVERSEAS HEALTHCARE / REPUTATION</strong><p>26 个实体 · 32 个院区 · 每周更新</p></div><a href="#top">回到顶部 ↑</a></div></footer>
+  <script id="reputation-data" type="application/json">{{DATA}}</script>
+</body>
+</html>
