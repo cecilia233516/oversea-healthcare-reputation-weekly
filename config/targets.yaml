@@ -3,7 +3,8 @@
 version: 1
 settings:
   language: en
-  concurrency: 1
+  concurrency: 4
+  batch_concurrency: 6
   depth: 1
   review_retention_days: 180
   max_stored_reviews: 5000
@@ -76,6 +77,7 @@ entities:
   - name: Island Hospital Penang
     query: Island Hospital Penang Malaysia
     title: Island Hospital Penang
+    candidate_title: Island Hospital Penang
     address: penang|pulau pinang|macalister
     gl: my
     select_first: true
@@ -102,9 +104,11 @@ entities:
     geo: 28.4595,77.0266
   - name: Fortis Escorts Heart Institute（New Delhi）
     query: Fortis Escorts Heart Institute New Delhi India
-    title: fortis escorts
+    title: FORTIS ESCORTS HEART INSTITUTE
+    candidate_title: FORTIS ESCORTS HEART INSTITUTE
     address: new delhi
     gl: in
+    select_first: true
     geo: 28.6139,77.2090
 - name: Acibadem Healthcare Group
   country: 土耳其
@@ -146,30 +150,37 @@ entities:
   country: 泰国
   group: BDMS
   locations:
-  - name: Bangkok Hospital Headquarters（Bangkok）
+  - name: Bangkok Hospital HQ（Bangkok）
     query: Bangkok Hospital Headquarters Thailand
     title: Bangkok Hospital HQ
+    candidate_title: Bangkok Hospital HQ
     address: bangkok
     gl: th
     select_first: true
     geo: 13.7563,100.5018
   - name: Bangkok Heart Hospital（Bangkok）
     query: Bangkok Heart Hospital Bangkok Thailand
-    title: bangkok heart hospital
+    title: Bangkok Heart Hospital
+    candidate_title: Bangkok Heart Hospital
     address: bangkok
     gl: th
+    select_first: true
     geo: 13.7563,100.5018
   - name: Bangkok Cancer Hospital（Bangkok）
     query: Bangkok Cancer Hospital Bangkok Thailand
-    title: bangkok cancer hospital
+    title: Bangkok Cancer Hospital
+    candidate_title: Bangkok Cancer Hospital
     address: bangkok
     gl: th
+    select_first: true
     geo: 13.7563,100.5018
-  - name: Bangkok International Hospital（Brain x Bone, Bangkok）
-    query: Bangkok International Hospital Brain Bone Bangkok Thailand
-    title: bangkok international hospital
+  - name: Bangkok International Hospital（Bangkok）
+    query: Bangkok International Hospital Bangkok Thailand
+    title: Bangkok International Hospital
+    candidate_title: Bangkok International Hospital
     address: bangkok
     gl: th
+    select_first: true
     geo: 13.7563,100.5018
   note: 覆盖官网列出的曼谷 4 个医院实体；逐院采集，按评论数加权汇总，非集团官方评分。
 - name: MedPark Hospital
@@ -230,6 +241,7 @@ entities:
   - name: Sunway Medical Centre（Bandar Sunway）
     query: Sunway Medical Centre Bandar Sunway Malaysia
     title: Sunway Medical Centre
+    candidate_title: Sunway Medical Centre
     address: selangor
     gl: my
     select_first: true
@@ -238,16 +250,18 @@ entities:
   country: 马来西亚
   group: KPJ
   locations:
-  - name: KPJ Damansara Specialist Hospital
-    query: KPJ Damansara Specialist Hospital Malaysia
+  - name: Damansara Specialist Hospital（Petaling Jaya）
+    query: Damansara Specialist Hospital Petaling Jaya Malaysia
     title: Damansara Specialist Hospital
+    candidate_title: Damansara Specialist Hospital
     address: petaling jaya
     gl: my
     select_first: true
     geo: 3.1073,101.6067
-  - name: KPJ Ampang Puteri Specialist Hospital
-    query: KPJ Ampang Puteri Specialist Hospital Malaysia
+  - name: Ampang Puteri Specialist Hospital
+    query: Ampang Puteri Specialist Hospital Ampang Malaysia
     title: Ampang Puteri Specialist Hospital
+    candidate_title: Ampang Puteri Specialist Hospital
     address: ampang
     gl: my
     select_first: true
@@ -256,9 +270,10 @@ entities:
   country: 马来西亚
   group: HMI Medical
   locations:
-  - name: Mahkota Medical Centre（Melaka）
-    query: Mahkota Medical Centre Melaka Malaysia
+  - name: Mahkota Specialist Hospital Melaka
+    query: Mahkota Specialist Hospital Melaka Malaysia
     title: Mahkota Specialist Hospital Melaka
+    candidate_title: Mahkota Specialist Hospital Melaka
     address: melaka
     gl: my
     select_first: true
@@ -280,6 +295,7 @@ entities:
   - name: Singapore General Hospital
     query: Singapore General Hospital Singapore
     title: Singapore General Hospital
+    candidate_title: Singapore General Hospital
     address: singapore
     gl: sg
     select_first: true
@@ -288,14 +304,16 @@ entities:
   country: 印度
   group: Apollo
   locations:
-  - name: Apollo Hospitals（Greams Road, Chennai）
-    query: Apollo Hospitals Greams Road Chennai India
+  - name: Apollo Hospital（Greams Road, Chennai）
+    query: Apollo Hospital Greams Road Chennai India
     fallback_queries:
     - Apollo Hospitals Greams Road Chennai
     - Apollo Hospital Greams Road Chennai
-    title: apollo
-    address: chennai
+    title: Apollo Hospital
+    candidate_title: Apollo Hospital
+    address: chennai|greams
     gl: in
+    select_first: true
     geo: 13.0827,80.2707
   - name: Apollo Hospitals（Bannerghatta Road, Bengaluru）
     query: Apollo Hospitals Bannerghatta Road Bengaluru India
@@ -307,11 +325,13 @@ entities:
   country: 印度
   group: Aster
   locations:
-  - name: Aster CMI Hospital（Bengaluru）
+  - name: Aster Cmi Hospital（Bengaluru）
     query: Aster CMI Hospital Bengaluru India
-    title: aster cmi
+    title: Aster Cmi Hospital
+    candidate_title: Aster Cmi Hospital
     address: bengaluru
     gl: in
+    select_first: true
     geo: 12.9716,77.5946
   - name: Aster Medcity（Kochi）
     query: Aster Medcity Kochi India
