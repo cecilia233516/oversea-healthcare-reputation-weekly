@@ -1,0 +1,14 @@
+{
+  "name": "海外医疗患者口碑周报",
+  "short_name": "医疗口碑周报",
+  "description": "海外医疗机构每周评分、评分变化与新增评论主题。",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0a0a0a",
+  "theme_color": "#0a0a0a",
+  "icons": [
+    { "src": "assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

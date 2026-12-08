@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.tmp
+*.bak
+.DS_Store
+.env
+.env.*
+*.key
+*.pem
+config/feishu.json
+config/*.local.yaml
+secrets/
+.tools/
+.musepool/
+.playwright-cli/
+node_modules/
