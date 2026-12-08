@@ -1,0 +1,321 @@
+# 26 个监测实体、32 个具体院区；集团总部没有单一点位时不生成评分。
+# geo 仅用于开源采集器快速模式的城市级搜索定位，不是患者或精确院区坐标。
+version: 1
+settings:
+  language: en
+  concurrency: 1
+  depth: 1
+  review_retention_days: 180
+  max_stored_reviews: 5000
+  scraper_version: v1.30.1
+entities:
+- name: IHH Healthcare
+  country: 新加坡
+  group: IHH Healthcare
+  mode: group_only
+  note: 集团总部无单一患者评分；请查看其下属具体医院。
+- name: Mount Elizabeth Hospital
+  country: 新加坡
+  group: IHH Healthcare
+  locations:
+  - name: Mount Elizabeth Hospital（Orchard）
+    query: Mount Elizabeth Hospital Orchard Singapore
+    title: mount elizabeth
+    address: singapore
+    gl: sg
+    geo: 1.2903,103.8520
+- name: Parkway East Hospital
+  country: 新加坡
+  group: IHH Healthcare
+  locations:
+  - name: Parkway East Hospital
+    query: Parkway East Hospital Singapore
+    title: parkway east
+    address: singapore
+    gl: sg
+    geo: 1.2903,103.8520
+- name: Parkway Pantai
+  country: 新加坡
+  group: IHH Healthcare
+  mode: group_only
+  note: 运营品牌无单一地图地点；不将任一分院评分冒充品牌评分。
+- name: Pantai Hospitals
+  country: 马来西亚
+  group: IHH Healthcare
+  locations:
+  - name: Pantai Hospital Kuala Lumpur
+    query: Pantai Hospital Kuala Lumpur Malaysia
+    title: pantai hospital kuala lumpur
+    address: kuala lumpur
+    gl: my
+    geo: 3.1390,101.6869
+- name: Gleneagles Kuala Lumpur
+  country: 马来西亚
+  group: IHH Healthcare
+  locations:
+  - name: Gleneagles Hospital Kuala Lumpur
+    query: Gleneagles Hospital Kuala Lumpur Malaysia
+    title: gleneagles
+    address: kuala lumpur
+    gl: my
+    geo: 3.1390,101.6869
+- name: Subang Jaya Medical Centre
+  country: 马来西亚
+  group: IHH Healthcare
+  locations:
+  - name: Subang Jaya Medical Centre
+    query: Subang Jaya Medical Centre Malaysia
+    title: subang jaya medical
+    address: subang jaya
+    gl: my
+    geo: 3.1390,101.6869
+- name: Island Hospital
+  country: 马来西亚
+  group: IHH Healthcare
+  locations:
+  - name: Island Hospital Penang
+    query: Island Hospital Penang Malaysia
+    title: Island Hospital Penang
+    address: penang|pulau pinang|macalister
+    gl: my
+    select_first: true
+    geo: 5.4141,100.3288
+- name: Prince Court Medical Centre
+  country: 马来西亚
+  group: IHH Healthcare
+  locations:
+  - name: Prince Court Medical Centre
+    query: Prince Court Medical Centre Kuala Lumpur Malaysia
+    title: prince court
+    address: kuala lumpur
+    gl: my
+    geo: 3.1390,101.6869
+- name: Fortis Healthcare
+  country: 印度
+  group: IHH Healthcare
+  locations:
+  - name: Fortis Memorial Research Institute（Gurugram）
+    query: Fortis Memorial Research Institute Gurugram India
+    title: fortis memorial
+    address: gurugram
+    gl: in
+    geo: 28.4595,77.0266
+  - name: Fortis Escorts Heart Institute（New Delhi）
+    query: Fortis Escorts Heart Institute New Delhi India
+    title: fortis escorts
+    address: new delhi
+    gl: in
+    geo: 28.6139,77.2090
+- name: Acibadem Healthcare Group
+  country: 土耳其
+  group: IHH Healthcare
+  locations:
+  - name: Acibadem Maslak Hospital（Istanbul）
+    query: Acibadem Maslak Hospital Istanbul Turkey
+    title: maslak
+    address: istanbul
+    gl: tr
+    geo: 41.0082,28.9784
+  - name: Acibadem Altunizade Hospital（Istanbul）
+    query: Acibadem Altunizade Hospital Istanbul Turkey
+    title: altunizade
+    address: istanbul
+    gl: tr
+    geo: 41.0082,28.9784
+- name: Bumrungrad International Hospital
+  country: 泰国
+  group: Bumrungrad International Hospital
+  locations:
+  - name: Bumrungrad International Hospital（Bangkok）
+    query: Bumrungrad International Hospital Bangkok Thailand
+    title: bumrungrad
+    address: bangkok
+    gl: th
+    geo: 13.7563,100.5018
+- name: Samitivej Hospitals
+  country: 泰国
+  group: Samitivej Hospitals
+  locations:
+  - name: Samitivej Sukhumvit Hospital（Bangkok）
+    query: Samitivej Sukhumvit Hospital Bangkok Thailand
+    title: samitivej sukhumvit
+    address: bangkok
+    gl: th
+    geo: 13.7563,100.5018
+- name: Bangkok Hospital Group
+  country: 泰国
+  group: BDMS
+  locations:
+  - name: Bangkok Hospital Headquarters（Bangkok）
+    query: Bangkok Hospital Headquarters Thailand
+    title: Bangkok Hospital HQ
+    address: bangkok
+    gl: th
+    select_first: true
+    geo: 13.7563,100.5018
+  - name: Bangkok Heart Hospital（Bangkok）
+    query: Bangkok Heart Hospital Bangkok Thailand
+    title: bangkok heart hospital
+    address: bangkok
+    gl: th
+    geo: 13.7563,100.5018
+  - name: Bangkok Cancer Hospital（Bangkok）
+    query: Bangkok Cancer Hospital Bangkok Thailand
+    title: bangkok cancer hospital
+    address: bangkok
+    gl: th
+    geo: 13.7563,100.5018
+  - name: Bangkok International Hospital（Brain x Bone, Bangkok）
+    query: Bangkok International Hospital Brain Bone Bangkok Thailand
+    title: bangkok international hospital
+    address: bangkok
+    gl: th
+    geo: 13.7563,100.5018
+  note: 覆盖官网列出的曼谷 4 个医院实体；逐院采集，按评论数加权汇总，非集团官方评分。
+- name: MedPark Hospital
+  country: 泰国
+  group: BDMS
+  locations:
+  - name: MedPark Hospital（Bangkok）
+    query: MedPark Hospital Bangkok Thailand
+    title: medpark
+    address: bangkok
+    gl: th
+    geo: 13.7563,100.5018
+- name: BDMS (Bangkok Dusit Medical Services)
+  country: 泰国
+  group: BDMS
+  mode: group_only
+  note: 集团总部无单一患者评分；请查看 Bangkok Hospital、MedPark 等具体院区。
+- name: Thonburi Hospital
+  country: 泰国
+  group: Thonburi Healthcare Group
+  locations:
+  - name: Thonburi Hospital（Bangkok）
+    query: Thonburi Hospital Bangkok Thailand
+    title: thonburi hospital
+    address: bangkok
+    gl: th
+    geo: 13.7563,100.5018
+- name: Praram 9 Hospital
+  country: 泰国
+  group: Praram 9 Hospital
+  locations:
+  - name: Praram 9 Hospital（Bangkok）
+    query: Praram 9 Hospital Bangkok Thailand
+    title: praram 9
+    address: bangkok
+    gl: th
+    geo: 13.7563,100.5018
+- name: Phyathai Hospital Group
+  country: 泰国
+  group: Phyathai-Paolo Group
+  locations:
+  - name: Phyathai 1 Hospital（Bangkok）
+    query: Phyathai 1 Hospital Bangkok Thailand
+    title: phyathai 1
+    address: bangkok
+    gl: th
+    geo: 13.7563,100.5018
+  - name: Phyathai 2 Hospital（Bangkok）
+    query: Phyathai 2 Hospital Bangkok Thailand
+    title: phyathai 2
+    address: bangkok
+    gl: th
+    geo: 13.7563,100.5018
+- name: Sunway Medical Centre
+  country: 马来西亚
+  group: Sunway Healthcare
+  locations:
+  - name: Sunway Medical Centre（Bandar Sunway）
+    query: Sunway Medical Centre Bandar Sunway Malaysia
+    title: Sunway Medical Centre
+    address: selangor
+    gl: my
+    select_first: true
+    geo: 3.0673,101.6038
+- name: KPJ Healthcare
+  country: 马来西亚
+  group: KPJ
+  locations:
+  - name: KPJ Damansara Specialist Hospital
+    query: KPJ Damansara Specialist Hospital Malaysia
+    title: Damansara Specialist Hospital
+    address: petaling jaya
+    gl: my
+    select_first: true
+    geo: 3.1073,101.6067
+  - name: KPJ Ampang Puteri Specialist Hospital
+    query: KPJ Ampang Puteri Specialist Hospital Malaysia
+    title: Ampang Puteri Specialist Hospital
+    address: ampang
+    gl: my
+    select_first: true
+    geo: 3.1500,101.7600
+- name: Mahkota Medical Centre
+  country: 马来西亚
+  group: HMI Medical
+  locations:
+  - name: Mahkota Medical Centre（Melaka）
+    query: Mahkota Medical Centre Melaka Malaysia
+    title: Mahkota Specialist Hospital Melaka
+    address: melaka
+    gl: my
+    select_first: true
+    geo: 2.1896,102.2501
+- name: Raffles Medical Group
+  country: 新加坡
+  group: Raffles Medical Group
+  locations:
+  - name: Raffles Hospital（Singapore）
+    query: Raffles Hospital Singapore
+    title: raffles hospital
+    address: singapore
+    gl: sg
+    geo: 1.2903,103.8520
+- name: Singapore General Hospital
+  country: 新加坡
+  group: Singapore General Hospital
+  locations:
+  - name: Singapore General Hospital
+    query: Singapore General Hospital Singapore
+    title: Singapore General Hospital
+    address: singapore
+    gl: sg
+    select_first: true
+    geo: 1.2903,103.8520
+- name: Apollo Hospitals
+  country: 印度
+  group: Apollo
+  locations:
+  - name: Apollo Hospitals（Greams Road, Chennai）
+    query: Apollo Hospitals Greams Road Chennai India
+    fallback_queries:
+    - Apollo Hospitals Greams Road Chennai
+    - Apollo Hospital Greams Road Chennai
+    title: apollo
+    address: chennai
+    gl: in
+    geo: 13.0827,80.2707
+  - name: Apollo Hospitals（Bannerghatta Road, Bengaluru）
+    query: Apollo Hospitals Bannerghatta Road Bengaluru India
+    title: apollo
+    address: bengaluru
+    gl: in
+    geo: 12.9716,77.5946
+- name: Aster DM Healthcare
+  country: 印度
+  group: Aster
+  locations:
+  - name: Aster CMI Hospital（Bengaluru）
+    query: Aster CMI Hospital Bengaluru India
+    title: aster cmi
+    address: bengaluru
+    gl: in
+    geo: 12.9716,77.5946
+  - name: Aster Medcity（Kochi）
+    query: Aster Medcity Kochi India
+    title: aster medcity
+    address: kochi
+    gl: in
+    geo: 9.9312,76.2673
